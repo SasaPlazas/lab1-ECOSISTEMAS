@@ -9,9 +9,9 @@ searchBar.classList.add('hidden');
 let animesHTML = ""; 
 let allAnimes = []; 
 
-const fetchAnime = async () => {
+const fetchAnime = async (q) => {
     if (allAnimes.length === 0) {
-        let data = await fetch('https://api.jikan.moe/v4/anime?q=naruto');
+        let data = await fetch(`https://api.jikan.moe/v4/anime?q=${q}`);
         data = await data.json();
         allAnimes = data.data.slice(0, 10);
     }
@@ -44,7 +44,7 @@ buttonAnime.addEventListener("click", () => {
     if (isHidden) {
         animeContainer.classList.remove('hidden');
         searchBar.classList.remove('hidden');
-        fetchAnime();
+        fetchAnime("Bleach");
     } else {
         animeContainer.classList.add('hidden');
         searchBar.classList.add('hidden');
