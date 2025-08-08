@@ -2,7 +2,6 @@ const animeContainer = document.getElementById('anime-container');
 const buttonAnime = document.getElementById('button-anime');
 const searchBar = document.querySelector('#search-bar');
 
-
 animeContainer.classList.add('hidden');
 searchBar.classList.add('hidden');
 
@@ -28,29 +27,23 @@ const fetchAnime = async (q) => {
     animeContainer.innerHTML = animesHTML;
 };
 
+
 searchBar.addEventListener('input', fetchAnime);
 
-// searchBar.addEventListener('input', () => {
-//     fetchAnime();
-
-//     console.log(`Searching for: ${searchBar.value}`);
-    
-// });
-
-
-
-buttonAnime.addEventListener("click", () => {
+buttonAnime.addEventListener("click", async () => {
     const isHidden = animeContainer.classList.contains('hidden');
+
     if (isHidden) {
+
         animeContainer.classList.remove('hidden');
         searchBar.classList.remove('hidden');
-        fetchAnime("Bleach");
+
+        animeContainer.innerHTML = `<p class="loading-text">Cargando...</p>`;
+
+  
+        await fetchAnime("Naruto");
     } else {
         animeContainer.classList.add('hidden');
         searchBar.classList.add('hidden');
     }
 });
-
-
-
-

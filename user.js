@@ -23,9 +23,17 @@ const fetchData = async () => {
 
 }
 
-button.addEventListener("click", () => {
-  fetchData();
-  allUsers.classList.toggle('hidden');
+button.addEventListener("click", async() => {
+
+
+  if (allUsers.innerHTML.trim().length === 0) {
+    allUsers.innerHTML =`<p class ="loading-text" >Loading...</p>`;
+    await fetchData();
+
+    allUsers.classList.remove('hidden');
+  } else {
+    allUsers.classList.toggle('hidden'); 
+  }
 });
 
 

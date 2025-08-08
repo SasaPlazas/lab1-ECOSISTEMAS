@@ -24,15 +24,13 @@ const fetchProducts = async () => {
 
 }
 
-buttonStore.addEventListener("click", () => {
-  fetchProducts();
-  allProducts.classList.toggle('hidden');
-  console.log(buttonStore);
-  
+buttonStore.addEventListener("click", async() => {
 
-    
+  if (allProducts.innerHTML.trim().length === 0) {
+    allProducts.innerHTML = `<p class="loading-text">Loading...</p>`; 
+    await fetchProducts();
+    allProducts.classList.remove('hidden');
+  } else {
+    allProducts.classList.toggle('hidden'); 
+  }
 });
-
-
-
-
