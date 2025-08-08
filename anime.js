@@ -1,31 +1,56 @@
 const animeContainer = document.getElementById('anime-container');
 const buttonAnime = document.getElementById('button-anime');
+const searchBar = document.querySelector('#search-bar');
 
+
+animeContainer.classList.add('hidden');
+searchBar.classList.add('hidden');
+
+let animesHTML = ""; 
+let allAnimes = []; 
 
 const fetchAnime = async () => {
-    let data = await fetch('https://api.jikan.moe/v4/anime?q=naruto');
-    data = await data.json();
+    if (allAnimes.length === 0) {
+        let data = await fetch('https://api.jikan.moe/v4/anime?q=naruto');
+        data = await data.json();
+        allAnimes = data.data.slice(0, 10);
+    }
 
-    const animesToRender = data.data.map(anime => {
-        
-        return `
+    animesHTML = allAnimes
+        .filter(anime => anime.title.toLowerCase().includes(searchBar.value.toLowerCase()))
+        .map(anime => `
+            <div class="anime-card">
+                <p>${anime.title}</p>
+                <img src="${anime.images.jpg.image_url}" alt="Anime Image">
+            </div>
+        `).join('');
 
-        <div class= "anime-card">
-            <p>${anime.title}</p>
-             <img src="${anime.images.jpg.image_url}" alt="Anime Image">
-        </div> `;
-    })
-
-    animeContainer.innerHTML = animesToRender.join('');
+    animeContainer.innerHTML = animesHTML;
 };
 
+searchBar.addEventListener('input', fetchAnime);
+
+// searchBar.addEventListener('input', () => {
+//     fetchAnime();
+
+//     console.log(`Searching for: ${searchBar.value}`);
+    
+// });
+
+
+
 buttonAnime.addEventListener("click", () => {
-  fetchAnime();
-  animeContainer.classList.toggle('hidden');
+    const isHidden = animeContainer.classList.contains('hidden');
+    if (isHidden) {
+        animeContainer.classList.remove('hidden');
+        searchBar.classList.remove('hidden');
+        fetchAnime();
+    } else {
+        animeContainer.classList.add('hidden');
+        searchBar.classList.add('hidden');
+    }
 });
 
-
-// buttonAnime.addEventListener("click", fetchAnime);
 
 
 
